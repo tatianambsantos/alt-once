@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alt Once: describe each picture once, fix every slide</title>
+<meta name="description" content="Add missing alt text and slide titles to whole folders of PowerPoint and Word files. Repeated pictures are asked only once. Files never leave your computer.">
+<meta property="og:title" content="Alt Once"><meta property="og:description" content="Describe each picture once. Fix every slide. Files never leave your computer.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob:; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skiplink" href="#main">Skip to content</a>
+<header><a class="brand" href="./">Alt Once</a><nav aria-label="Main"><a href="#how">How it works</a><a href="#limits">What it does not do</a><a href="https://github.com/tatianambsantos/alt-once/issues">Feedback</a></nav></header>
+<main id="main">
+<section id="intro">
+ <div class="hero">
+  <div>
+   <h1>Describe each picture once. Fix every slide.</h1>
+   <p class="lead">Drop a whole folder of PowerPoint and Word files. Alt Once finds the missing alt text and slide titles, asks about each different picture a single time, and writes your answer everywhere it appears.</p>
+  </div>
+  <div id="drop">
+   <svg viewBox="0 0 120 56" width="120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="12" width="52" height="38" rx="3"/><rect x="34" y="7" width="52" height="38" rx="3" class="f"/><rect x="66" y="2" width="52" height="38" rx="3" class="f"/><path d="m72 32 12-13 9 9 6-5 12 11"/><circle cx="103" cy="12" r="4"/></g></svg>
+   <p class="big">Drop files or a folder here</p>
+   <div class="btns"><label class="btn main">Choose files<input id="files" type="file" multiple accept=".pptx,.docx,.zip"></label><label class="btn">Choose a folder<input id="folder" type="file" webkitdirectory multiple></label></div>
+   <button id="sample" class="link" type="button">Or try it with three sample lectures</button>
+   <p id="dropmsg" role="status"></p>
+  </div>
+ </div>
+ <p class="private"><b>Your files stay on your computer.</b> The page opens them in the browser and has no server to send them to. No account, no tracking. Free while we test it.</p>
+ <div class="demo" aria-hidden="true" id="demo"></div>
+ <section id="how"><h2>How it works</h2>
+  <ol><li><b>Drop everything at once.</b> Course folders, subfolders and zip files are fine.</li><li><b>Answer one picture at a time.</b> You see it large, with the slides where it appears. Type, press Enter, next. Logos and borders take one click: decorative.</li><li><b>Check the slide titles.</b> Suggested from what is already on the slide. They are added above the visible area, so your design does not change.</li><li><b>Download corrected copies.</b> Same names, same folders, plus a list of every change. Your originals are not touched.</li></ol>
+  <p>Next term, the pictures you already described are filled in from this browser's memory.</p></section>
+ <section id="limits"><h2>What it does not do</h2>
+  <ul><li>It does not certify anything. Passing a checker and meeting WCAG or ADA requirements are decisions for your institution.</li><li>It does not check colour contrast, reading order, videos, captions or equations. The report reminds you of them.</li><li>It does not write descriptions behind your back. In recent desktop Chrome, a button can suggest one using the model built into the browser, on your computer. You always confirm.</li><li>It does not open PDF, .ppt or .doc. Fix the original .pptx or .docx, then export the PDF again.</li></ul></section>
+ <section><h2>Who makes this</h2><p>Alt Once is a small project built and run with AI (Claude and Codex) under human ownership. If a file comes out wrong, keep your original and <a href="https://github.com/tatianambsantos/alt-once/issues">tell us what happened</a>. Please do not attach student data.</p>
+ <p>This browser remembers descriptions you typed. <button id="forget" class="link" type="button">Clear them</button> <span id="forgot" role="status"></span></p></section>
+</section>
+
+<section id="work" hidden>
+ <h2 tabindex="-1" id="sum"></h2><p id="bad" class="warn" hidden></p>
+ <div class="steps"><button id="t-pics" type="button">Pictures <span></span></button><button id="t-titles" type="button">Titles <span></span></button><button id="t-tables" type="button">Tables <span></span></button><button id="t-save" type="button">Download <span></span></button></div>
+ <div id="p-pics"><div id="bar"><i></i></div><p id="prog" class="quiet"></p>
+  <div id="card">
+   <figure><img id="pic" alt=""><p id="nopic" hidden></p></figure>
+   <form id="form">
+    <p class="meta"><span id="n"></span><b id="uses"></b></p>
+    <label for="alt">What does this picture show?</label>
+    <textarea id="alt" rows="4" aria-describedby="hint len"></textarea>
+    <p id="hint" class="quiet"></p><p id="len" class="warn"></p>
+    <div class="btns"><button class="btn main">Save and next</button><button id="deco" class="btn" type="button">Decorative</button><button id="ai" class="btn" type="button" hidden>Suggest with Chrome AI</button></div>
+    <div class="btns small"><button id="prev" class="link" type="button">Back</button><button id="skip" class="link" type="button">Skip for now</button></div>
+    <details><summary>Where it appears</summary><ul id="where"></ul></details>
+   </form></div></div>
+ <div id="p-titles" hidden><h3 tabindex="-1">Titles</h3><p id="notitles">Every slide and file already has a title.</p><p class="quiet">Screen reader users jump between slides by title. These suggestions come from the text on each slide. Edit them, or empty a box to leave that slide as it is.</p><div id="titles"></div><div class="stick"><button id="titlesok" class="btn main" type="button">Use these titles</button></div></div>
+ <div id="p-tables" hidden><h3 tabindex="-1">Tables</h3><p id="notables">No tables need a header row.</p><p class="quiet">Tick the tables whose first row holds column names. In PowerPoint this can switch on the header colour of the table style. In Word the row repeats on each page.</p><button id="alltables" class="link" type="button">Tick or untick all</button><div id="tables"></div><div class="stick"><button id="tablesok" class="btn main" type="button">Continue</button></div></div>
+ <div id="p-save" hidden><h3 tabindex="-1">Download</h3><p id="result" class="big"></p><p class="quiet">Corrected copies keep their names and folders. Open a few before you share them. The list of changes comes with them.</p><div class="btns"><button id="get" class="btn main" type="button">Download corrected copies</button><button id="again" class="btn" type="button">Start with other files</button></div></div>
+</section>
+</main>
+<p id="live" class="sr" role="status"></p>
+<footer><p>Alt Once by Moonwell. Uses <a href="fflate-LICENSE.txt">fflate</a> and the <a href="yrsa-LICENSE.txt">Yrsa</a> typeface.</p></footer>
+<script src="fflate.js"></script><script src="pptx.js"></script><script src="docx.js"></script><script src="demo.js"></script><script src="app.js"></script>
+</body></html>

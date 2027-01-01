@@ -1,0 +1,3 @@
+// Decorative strip: one picture repeated on many slides, all ticked by one answer.
+document.getElementById('demo').innerHTML=Array.from({length:24},(_,i)=>`<svg viewBox="0 0 100 62"><rect x="8" y="8" width="${30+i*17%34}" height="5" rx="2" fill="#14261f"/><path d="M8 24h${24+i*11%16}M8 31h${20+i*7%18}M8 38h${26+i*5%12}" stroke="#a9bcb2" stroke-width="3"/><rect x="54" y="18" width="38" height="28" rx="2" fill="#dcebe4"/><path d="m56 44 11-15 8 9 5-5 10 11z" fill="currentColor"/><circle cx="84" cy="26" r="4" fill="#e0a800"/><g class="t t${i}"><circle cx="90" cy="48" r="9" fill="#153a30"/><path d="m86 48 3 3 6-6" fill="none" stroke="#ffd94a" stroke-width="2.5"/></g></svg>`).join('')
+document.querySelectorAll('#demo .t').forEach((e,i)=>e.style.setProperty('--i',i))
