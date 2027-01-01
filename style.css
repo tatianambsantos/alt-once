@@ -5,7 +5,7 @@
 body{margin:0;font:18px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
 h1,h2,h3,.brand,.big{font-family:Yrsa,Georgia,serif;font-weight:600;line-height:1.1}
 h1{font-size:clamp(40px,5.6vw,76px);line-height:.98;margin:0 0 .35em;text-wrap:balance}h2{font-size:clamp(28px,3vw,38px);margin:0 0 .5em}h3{font-size:30px;margin:0 0 .3em}
-:focus-visible{outline:3px solid #0b62d6;outline-offset:3px;border-radius:4px}h2:focus,h3:focus{outline:none}
+:focus-visible{outline:3px solid #0b62d6;outline-offset:3px;border-radius:4px}h2:focus:not(:focus-visible),h3:focus:not(:focus-visible){outline:none}
 .sr,.skiplink:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skiplink:focus{position:absolute;left:12px;top:8px;background:#fff;padding:10px;z-index:9}
 header{background:var(--board);color:var(--chalk);display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between;padding:16px max(20px,calc(50vw - 590px))}
 header a{color:inherit}.brand{font-size:30px;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:16px}
@@ -37,3 +37,5 @@ fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}legend{font-weight:650;p
 @media(max-width:860px){.hero,#card{grid-template-columns:1fr;gap:28px}.hero{padding-top:28px;padding-bottom:36px}.demo{grid-template-columns:repeat(6,1fr)}figure{min-height:200px}#pic{max-height:38vh}.row{grid-template-columns:1fr;gap:2px}.steps button{padding:10px 8px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 .guide{max-width:68ch;margin:0 auto;padding:48px 20px 56px}.guide h1{font-size:clamp(36px,4.4vw,56px)}.guide h2{margin-top:1.3em}.guide li{margin:0 0 .75em}
+html:has(#work:not([hidden])){scroll-padding-bottom:110px}@media(max-height:700px){.stick{position:static}html:has(#work:not([hidden])){scroll-padding-bottom:16px}}
+video{display:block;width:100%;height:auto;margin:28px 0 8px;border-radius:8px;background:var(--deep)}
