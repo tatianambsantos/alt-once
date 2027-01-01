@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alt Once | Texto alternativo para PowerPoint e Word</title>
+<meta name="description" content="Adicione texto alternativo e títulos em pastas de arquivos do PowerPoint e do Word. Descreva cada imagem uma vez, sem enviar arquivos pela internet.">
+<meta property="og:title" content="Alt Once"><meta property="og:description" content="Descreva uma vez cada imagem das suas aulas. Os arquivos ficam no seu dispositivo.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob:; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://tatianambsantos.github.io/alt-once/br/">
+<link rel="icon" href="../icon.svg"><link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://tatianambsantos.github.io/alt-once/">
+<link rel="alternate" hreflang="pt-BR" href="https://tatianambsantos.github.io/alt-once/br/">
+</head>
+<body>
+<a class="skiplink" href="#main">Pular para o conteúdo</a>
+<header><a class="brand" href="./">Alt Once</a><nav aria-label="Principal"><a href="#how">Como funciona</a><a href="#limits">Limites</a><a href="https://github.com/tatianambsantos/alt-once/issues">Enviar comentário</a><a href="../" lang="en">English</a></nav></header>
+<main id="main">
+<section id="intro">
+ <div class="hero">
+  <div>
+   <h1>Descreva uma vez. Reaproveite em toda a aula.</h1>
+   <p class="lead">Abra uma pasta de apresentações do PowerPoint e documentos do Word. O Alt Once encontra imagens sem texto alternativo e slides sem título. Você descreve cada imagem uma vez e a resposta vale para todas as repetições sem descrição.</p>
+  </div>
+  <div id="drop">
+   <svg viewBox="0 0 120 56" width="120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="12" width="52" height="38" rx="3"/><rect x="34" y="7" width="52" height="38" rx="3" class="f"/><rect x="66" y="2" width="52" height="38" rx="3" class="f"/><path d="m72 32 12-13 9 9 6-5 12 11"/><circle cx="103" cy="12" r="4"/></g></svg>
+   <p class="big">Arraste arquivos ou uma pasta para cá</p>
+   <div class="btns"><label class="btn main">Escolher arquivos<input id="files" type="file" multiple accept=".pptx,.docx,.zip"></label><label class="btn">Escolher pasta<input id="folder" type="file" webkitdirectory multiple></label></div>
+   <button id="sample" class="link" type="button">Experimentar com três aulas de exemplo</button>
+   <p id="dropmsg" role="status"></p>
+  </div>
+ </div>
+ <p class="private"><b>Os arquivos ficam no seu dispositivo.</b> O navegador abre tudo aqui mesmo. Sem cadastro nem rastreamento. Gratuito durante os testes.</p>
+ <div class="demo" aria-hidden="true" id="demo"></div>
+ <section id="how"><h2>Como funciona</h2>
+  <ol><li><b>Abra tudo de uma vez.</b> Você pode incluir pastas de disciplinas, subpastas e arquivos ZIP.</li><li><b>Descreva uma imagem por vez.</b> Veja em quais slides ela aparece e confira se a mesma descrição serve para todos. Digite e pressione Enter. Se a imagem for só um enfeite, escolha “Decorativa”.</li><li><b>Confira os títulos.</b> As sugestões usam o texto dos slides. Os novos títulos ficam acima da área visível para manter a aparência da apresentação.</li><li><b>Baixe as cópias corrigidas.</b> Elas mantêm os nomes e as pastas. Um relatório mostra as alterações. Os originais ficam intactos.</li></ol>
+  <video controls muted playsinline preload="none" poster="../demo.jpg" width="1280" height="720" aria-label="Demonstração do Alt Once em inglês, 33 segundos, sem som" aria-describedby="demotext"><source src="../demo.mp4" type="video/mp4"></video>
+  <p id="demotext" class="quiet">Vídeo em inglês, sem som, de 33 segundos. Em três aulas, uma única descrição do logotipo preenche 12 slides. Depois da confirmação dos títulos e do download das cópias, o relatório mostra as mudanças e as pendências.</p>
+  <p>No próximo semestre, este navegador pode reutilizar as descrições salvas.</p></section>
+ <section><h2>Antes de publicar a disciplina</h2>
+<p>Se você é professor ou designer instrucional, combine com a equipe de EaD o que o estudante precisa entender em cada figura. Uma seta pode indicar evaporação numa aula e direção do vento em outra. Se o sentido mudar, revise cada uso separadamente no arquivo original.</p>
+<p>Se você trabalha no núcleo de acessibilidade ou atua como audiodescritor autônomo, use o relatório para conversar com o professor sobre gráficos e imagens que precisam de mais contexto.</p></section>
+<section id="limits"><h2>Limites</h2>
+  <ul><li>A ferramenta não certifica a acessibilidade do material. Combine com o núcleo de acessibilidade como avaliar as cópias.</li><li>Confira também contraste, ordem de leitura, vídeos, legendas e equações. Esses itens ficam fora da análise.</li><li>Se o Chrome no computador indicar suporte ao português, você pode pedir uma sugestão à IA do navegador. Ela roda no dispositivo e pode errar. Você decide o que salvar.</li><li>PDF, .ppt e .doc não abrem aqui. Trabalhe com .pptx ou .docx e depois gere outro PDF, se precisar.</li></ul></section>
+ <section id="guides"><h2>Como fazer no PowerPoint (guias em inglês)</h2>
+  <ul><li><a href="../guides/repeated-images.html">Reutilizar o texto alternativo de uma imagem repetida</a></li><li><a href="../guides/hidden-slide-title.html">Adicionar um título sem alterar a aparência do slide</a></li></ul></section>
+ <section><h2>Quem faz o Alt Once</h2><p>O Alt Once é um projeto pequeno, desenvolvido e mantido com IA (Claude e Codex) sob responsabilidade humana. Se uma cópia apresentar problemas, guarde o original e <a href="https://github.com/tatianambsantos/alt-once/issues">conte o que aconteceu</a>. Não inclua dados de estudantes.</p>
+ <p>Este navegador guarda as descrições que você escreveu. <button id="forget" class="link" type="button">Apagar descrições</button> <span id="forgot" role="status"></span></p></section>
+</section>
+
+<section id="work" hidden>
+ <h2 tabindex="-1" id="sum"></h2><p id="bad" class="warn" hidden></p>
+ <div class="steps"><button id="t-pics" type="button">Imagens <span></span></button><button id="t-titles" type="button">Títulos <span></span></button><button id="t-tables" type="button">Tabelas <span></span></button><button id="t-save" type="button">Baixar <span></span></button></div>
+ <div id="p-pics"><div id="bar"><i></i></div><p id="prog" class="quiet"></p>
+  <div id="card">
+   <figure><img id="pic" alt=""><p id="nopic" hidden></p></figure>
+   <form id="form">
+    <p class="meta"><span id="n"></span><b id="uses"></b></p>
+    <label for="alt">O que esta imagem mostra?</label>
+    <textarea id="alt" rows="4" aria-describedby="hint len"></textarea>
+    <p id="hint" class="quiet"></p><p id="len" class="warn"></p>
+    <div class="btns"><button class="btn main">Salvar e avançar</button><button id="deco" class="btn" type="button">Decorativa</button><button id="ai" class="btn" type="button" hidden>Sugerir com IA do Chrome</button></div>
+    <div class="btns small"><button id="prev" class="link" type="button">Voltar</button><button id="skip" class="link" type="button">Pular por enquanto</button></div>
+    <details><summary>Onde aparece</summary><ul id="where"></ul></details>
+   </form></div></div>
+ <div id="p-titles" hidden><h3 tabindex="-1">Títulos</h3><p id="notitles">Todos os slides e arquivos já têm título.</p><p class="quiet">Quem usa leitor de tela pode navegar pelos títulos dos slides. As sugestões usam o texto de cada slide. Edite o título ou apague a sugestão para deixar o slide como está.</p><div id="titles"></div><div class="stick"><button id="titlesok" class="btn main" type="button">Usar estes títulos</button></div></div>
+ <div id="p-tables" hidden><h3 tabindex="-1">Tabelas</h3><p id="notables">Nenhuma tabela precisa de cabeçalho.</p><p class="quiet">Marque as tabelas em que a primeira linha contém os nomes das colunas. No PowerPoint, isso pode mudar a cor dessa linha. No Word, ela se repete em cada página.</p><button id="alltables" class="link" type="button">Marcar ou desmarcar todas</button><div id="tables"></div><div class="stick"><button id="tablesok" class="btn main" type="button">Continuar</button></div></div>
+ <div id="p-save" hidden><h3 tabindex="-1">Baixar</h3><p id="result" class="big"></p><p class="quiet">As cópias mantêm os nomes e as pastas. Abra algumas antes de compartilhar. Confira também o relatório de alterações que acompanha as cópias.</p><div class="btns"><button id="get" class="btn main" type="button">Baixar cópias corrigidas</button><button id="again" class="btn" type="button">Abrir outros arquivos</button></div></div>
+</section>
+</main>
+<p id="live" class="sr" role="status"></p>
+<footer><p>Alt Once, da Moonwell. Usa <a href="../fflate-LICENSE.txt">fflate</a> e a fonte <a href="../yrsa-LICENSE.txt">Yrsa</a>.</p></footer>
+<script src="../fflate.js"></script><script src="../pptx.js"></script><script src="../docx.js"></script><script src="../demo.js"></script><script src="pt.js"></script><script src="../app.js"></script>
+</body></html>

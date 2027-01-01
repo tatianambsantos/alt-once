@@ -25,7 +25,7 @@ function objKey(m,r,o){
  const ids=[...o.matchAll(/r:(?:id|dm|embed)\s*=\s*["']([^"']+)["']/g)].map(x=>r[x[1]]).filter(p=>p&&m.has(p));if(/<a:tbl[\s>]/.test(o))return{kind:'table'}
  const kind=/drawingml\/2006\/chart|chartex/.test(o)?'chart':/drawingml\/2006\/diagram/.test(o)?'smartart':'object';const img=ids.find(p=>/media\//.test(p));return ids.length?{kind,media:img||null,key:hash(m.get(ids[0]))}:null}
 function chartText(m,part){const x=str(m,part);return (x.match(/<c:title>[\s\S]*?<\/c:title>/)?textOf(x.match(/<c:title>[\s\S]*?<\/c:title>/)[0]):'')}
-function analyse(m){
+function analyse(m,locale='en'){
  const out={slides:0,alts:[],titles:[],tables:[],order:[],docTitle:null,good:0,decorative:0},seen=Object.create(null)
  slides(m).forEach((part,i)=>{out.slides++;const x=str(m,part),r=rels(m,part),n=i+1
   const sps=x.match(SP)||[],t=sps.filter(isTitle).map(textOf).find(Boolean)||''
@@ -37,7 +37,7 @@ function analyse(m){
    if(deco(c)){out.decorative++;continue}
    const d=attr(head(c),'descr'),j=judge(d);if(j==='ok'){out.good++;out.alts.push({...info,slide:n,part,idx,state:'ok',text:d.trim()});continue}
    const ct=info.kind==='chart'?chartText(m,r[(o.match(/r:id="([^"]+)"/)||[])[1]]):''
-   out.alts.push({...info,slide:n,part,idx,state:j,suggest:j==='auto'?clean(d):ct?'Chart: '+ct:'',title:t,near:boxes.map(b=>b.t).join(' · ').slice(0,240)})}
+   out.alts.push({...info,slide:n,part,idx,state:j,suggest:j==='auto'?clean(d):ct?(locale==='pt-BR'?'Gráfico: ':'Chart: ')+ct:'',title:t,near:boxes.map(b=>b.t).join(' · ').slice(0,240)})}
  })
  const core=str(m,'docProps/core.xml'),dt=(core.match(/<dc:title>([^<]*)<\/dc:title>/)||[])[1];if(!dt||!dt.trim()||/^(powerpoint presentation|apresentação do powerpoint|slide 1|presentation\d*)$/i.test(un(dt).trim())){const s1=slides(m)[0];out.docTitle=s1?((str(m,s1).match(SP)||[]).filter(isTitle).map(textOf).find(Boolean)||''):''}
  out.repeated=Object.entries(seen).filter(e=>e[1].length>1).map(([t,s])=>({title:t,slides:s}))
@@ -49,9 +49,10 @@ function describe(obj,a){return obj.replace(CNV,c=>{let h=head(c),rest=c.slice(h
  if(h.endsWith('/>'))return h.replace(/\s*\/>$/,'>')+'<a:extLst>'+DECO+'</a:extLst></p:cNvPr>'
  if(/<a:extLst>/.test(rest))return h+rest.replace('</a:extLst>',()=>DECO+'</a:extLst>')
  return h+rest.replace('</p:cNvPr>',()=>'<a:extLst>'+DECO+'</a:extLst></p:cNvPr>')})}
-function hiddenTitle(x,text,w){
+function hiddenTitle(x,text,w,locale){
+ const br=locale==='pt-BR'
  const H=457200,id=Math.max(1,...[...x.matchAll(/<p:cNvPr\s[^>]*?\bid\s*=\s*["'](\d+)["']/g)].map(a=>+a[1]))+1
- const sp=(ph,i)=>'<p:sp><p:nvSpPr><p:cNvPr id="'+i+'" name="Title '+i+'"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr>'+ph+'</p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="'+-(H+91440)+'"/><a:ext cx="'+w+'" cy="'+H+'"/></a:xfrm></p:spPr><p:txBody><a:bodyPr><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:r><a:rPr sz="1800" dirty="0"/><a:t>'+esc(text)+'</a:t></a:r></a:p></p:txBody></p:sp>'
+ const sp=(ph,i)=>'<p:sp><p:nvSpPr><p:cNvPr id="'+i+'" name="'+(br?'Título ':'Title ')+i+'"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr>'+ph+'</p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="'+-(H+91440)+'"/><a:ext cx="'+w+'" cy="'+H+'"/></a:xfrm></p:spPr><p:txBody><a:bodyPr><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:r><a:rPr '+(br?'lang="pt-BR" ':'')+'sz="1800" dirty="0"/><a:t>'+esc(text)+'</a:t></a:r></a:p></p:txBody></p:sp>'
  const empty=(x.match(SP)||[]).find(s=>isTitle(s)&&!textOf(s)&&!/<(a:fld|a:blipFill|mc:AlternateContent)[\s>]/.test(s))
  if(empty&&!/<p:spPr\s*\/>|<p:spPr>\s*(<a:xfrm[\s\S]*?<\/a:xfrm>)?\s*<\/p:spPr>/.test(empty))return x
  if(empty)return x.replace(empty,()=>sp(empty.match(/<p:ph\s[^>]*?(\/>|>[\s\S]*?<\/p:ph>)/)[0],attr(head((empty.match(CNV)||['<p:cNvPr id="'+id+'">'])[0]),'id')||id))
@@ -64,7 +65,7 @@ function fix(m,ans){
    if(info.kind==='table'){const fr=attr((o.match(/<a:tblPr[^>]*>/)||[''])[0],'firstRow');if(!ans.tables?.[n+':'+idx]||fr==='1'||fr==='true')return o;log.push({slide:n,what:'table header'});return /<a:tblPr/.test(o)?o.replace(/<a:tblPr[^>]*>/,t=>setAttr(t,'firstRow','1')):o.replace(/<a:tbl>/,'<a:tbl><a:tblPr firstRow="1"/>')}
    const a=ans.alts?.[info.key];if(!a||deco(c)||judge(attr(head(c),'descr'))==='ok'||!a.deco&&!a.text?.trim())return o
    log.push({slide:n,what:a.deco?'marked decorative':'description',text:a.deco?'':a.text});return describe(o,a)})
-  const t=ans.titles?.[n];if(t&&t.trim()&&!(x.match(SP)||[]).some(s=>isTitle(s)&&textOf(s))){const b4=x;x=hiddenTitle(x,t,w);if(x!==b4)log.push({slide:n,what:'slide title',text:t})}
+  const t=ans.titles?.[n];if(t&&t.trim()&&!(x.match(SP)||[]).some(s=>isTitle(s)&&textOf(s))){const b4=x;x=hiddenTitle(x,t,w,ans.locale);if(x!==b4)log.push({slide:n,what:'slide title',text:t})}
   if(x!==was)out.set(part,enc.encode(x))})
  if(ans.docTitle?.trim()&&m.has('docProps/core.xml')){const c=str(m,'docProps/core.xml'),v='<dc:title>'+esc(ans.docTitle)+'</dc:title>';const y=/<dc:title>[^<]*<\/dc:title>|<dc:title\s*\/>/.test(c)?c.replace(/<dc:title>[^<]*<\/dc:title>|<dc:title\s*\/>/,()=>v):/xmlns:dc=/.test(c)?c.replace(/<\/cp:coreProperties>/,()=>v+'</cp:coreProperties>'):c;if(y!==c){out.set('docProps/core.xml',enc.encode(y));log.push({slide:0,what:'file title',text:ans.docTitle})}}
  return{files:out,log}}
