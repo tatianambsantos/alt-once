@@ -36,3 +36,4 @@ fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}legend{font-weight:650;p
 .stick{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px 0}footer{border-top:1px solid var(--line);padding:20px max(20px,calc(50vw - 590px));font-size:16px;color:var(--soft)}a{color:#0d5c47}.busy{cursor:progress}
 @media(max-width:860px){.hero,#card{grid-template-columns:1fr;gap:28px}.hero{padding-top:28px;padding-bottom:36px}.demo{grid-template-columns:repeat(6,1fr)}figure{min-height:200px}#pic{max-height:38vh}.row{grid-template-columns:1fr;gap:2px}.steps button{padding:10px 8px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+.guide{max-width:68ch;margin:0 auto;padding:48px 20px 56px}.guide h1{font-size:clamp(36px,4.4vw,56px)}.guide h2{margin-top:1.3em}.guide li{margin:0 0 .75em}
